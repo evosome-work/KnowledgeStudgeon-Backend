@@ -12,6 +12,7 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @Slf4j
 @RestControllerAdvice
@@ -42,6 +43,13 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException.class})
     public ResponseEntity<ApiError> handleMalformedRequest(Exception ex) {
         return body(ApiError.of(400, ApiErrorCode.VALIDATION_ERROR, "Malformed request", ex.getMessage()));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> handleNoResource(NoResourceFoundException ex) {
+        // Spring Boot 3 отдаёт NoResourceFoundException для неизвестных путей — это 404, а не 500
+        return body(ApiError.of(404, ApiErrorCode.NOT_FOUND, "Resource not found",
+                "No handler for " + ex.getHttpMethod() + " /" + ex.getResourcePath()));
     }
 
     @ExceptionHandler(Exception.class)

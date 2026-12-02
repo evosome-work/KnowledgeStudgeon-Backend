@@ -10,8 +10,10 @@ info:
     Все ответы содержат `X-Correlation-Id`. Ответы с токенами — `Cache-Control: no-store`.
     Тело запроса ограничено 16 КБ (превышение -> 400 VALIDATION_ERROR).
 servers:
+  - url: http://localhost:8080
+    description: API gateway (nginx, docker compose) — единая точка входа
   - url: http://localhost:8081
-    description: Локальный запуск (docker compose или mvn spring-boot:run)
+    description: Прямой запуск player-session-service (mvn spring-boot:run)
 tags:
   - name: accounts
     description: Регистрация аккаунтов (без аутентификации)

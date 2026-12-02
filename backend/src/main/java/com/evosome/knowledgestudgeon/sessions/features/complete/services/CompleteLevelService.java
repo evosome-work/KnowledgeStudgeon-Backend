@@ -14,6 +14,8 @@ import com.evosome.knowledgestudgeon.sessions.models.NodeState;
 import com.evosome.knowledgestudgeon.sessions.models.NodeStateType;
 import com.evosome.knowledgestudgeon.sessions.models.SessionStatus;
 import com.evosome.knowledgestudgeon.sessions.services.DbClock;
+import com.evosome.knowledgestudgeon.shared.auth.PlayerDTO;
+import com.evosome.knowledgestudgeon.shared.auth.PlayerQueryService;
 import com.evosome.knowledgestudgeon.shared.config.KsProperties;
 import com.evosome.knowledgestudgeon.shared.error.ApiException;
 import java.time.Duration;
@@ -43,6 +45,7 @@ public class CompleteLevelService {
     private final CompletionRepository completionRepository;
     private final ScoringService scoringService;
     private final SessionOutboxService outboxService;
+    private final PlayerQueryService playerQueryService;
     private final DbClock dbClock;
     private final KsProperties properties;
 
@@ -95,11 +98,17 @@ public class CompleteLevelService {
         long totalScore = completionRepository.sumTotalScore(playerId);
         long levelsPassed = completionRepository.countLevelsPassed(playerId);
 
+        // nickname в payload: leaderboard-service не имеет доступа к БД аккаунтов (ADR-006),
+        // player.created не эмитится — событие level.completed самодостаточно.
+        PlayerDTO player = playerQueryService.findPlayer(playerId)
+                .orElseThrow(() -> ApiException.invalidToken("Player of this token no longer exists"));
+
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("sessionId", sessionId.toString());
         payload.put("nodeId", nodeId.toString());
         payload.put("tier", node.getTier());
         payload.put("points", points);
+        payload.put("nickname", player.nickname());
         payload.put("totalScore", totalScore);
         payload.put("levelsPassed", levelsPassed);
         outboxService.enqueue(EventTypes.LEVEL_COMPLETED, sessionId, playerId, payload, now);

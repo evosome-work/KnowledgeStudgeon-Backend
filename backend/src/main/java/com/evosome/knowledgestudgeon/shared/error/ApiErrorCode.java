@@ -15,6 +15,7 @@ public final class ApiErrorCode {
     public static final String SESSION_NOT_ACTIVE = "SESSION_NOT_ACTIVE";
     public static final String RATE_LIMITED = "RATE_LIMITED";
     public static final String VALIDATION_ERROR = "VALIDATION_ERROR";
+    public static final String NOT_FOUND = "NOT_FOUND";
     public static final String INTERNAL = "INTERNAL";
 
     private ApiErrorCode() {
