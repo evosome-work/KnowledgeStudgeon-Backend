@@ -1,0 +1,17 @@
+type: object
+description: Ответ 201 на регистрацию — игрок + сразу выданная пара токенов
+required: [player, accessToken, refreshToken, tokenType, expiresIn]
+properties:
+  player:
+    $ref: './PlayerInfo.yml'
+  accessToken:
+    type: string
+  refreshToken:
+    type: string
+  tokenType:
+    type: string
+    const: Bearer
+  expiresIn:
+    type: integer
+    format: int64
+    example: 1800

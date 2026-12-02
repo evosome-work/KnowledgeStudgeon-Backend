@@ -1,0 +1,20 @@
+title: NicknameInvalid
+description: 400 NICKNAME_INVALID — никнейм не проходит [a-zA-Z0-9_]{3,20} (NicknameValidator)
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 400
+      code:
+        type: string
+        const: NICKNAME_INVALID
+      title:
+        type: string
+        const: Nickname is invalid
+examples:
+  - title: Nickname is invalid
+    status: 400
+    code: NICKNAME_INVALID
+    detail: Nickname must be 3-20 characters of [a-zA-Z0-9_]

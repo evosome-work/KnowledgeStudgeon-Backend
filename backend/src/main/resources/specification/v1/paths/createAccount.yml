@@ -1,0 +1,57 @@
+tags:
+  - accounts
+summary: Создать аккаунт
+operationId: createAccount
+description: |
+  US1. Никнейм уникален без учёта регистра. Восстановления аккаунта нет (ADR-002).
+  При успехе сразу выдаётся пара access/refresh. Идемпотентного ключа нет (ADR-008):
+  повторный запрос с занятым ником вернёт 409 NICKNAME_TAKEN + suggestions.
+security: []
+requestBody:
+  $ref: '../components/requestBodies.yml#/RegisterRequest'
+responses:
+  '201':
+    description: Аккаунт создан, выдана пара токенов
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+      Cache-Control:
+        $ref: '../components/headers.yml#/CacheControlNoStore'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/RegisterResponse.yml'
+        example:
+          player:
+            id: 6f1a2c34-0b5d-4e6f-8a9b-0c1d2e3f4a5b
+            nickname: player_one
+          accessToken: eyJhbGciOiJSUzI1NiIsImtpZCI6...
+          refreshToken: rt_3YnB4xkQ0m1sV7wZ2cD5eF6gH8jK0lM2nP4qR6sT8uV0
+          tokenType: Bearer
+          expiresIn: 1800
+  '400':
+    description: Ошибка валидации тела запроса или неверный формат никнейма
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          oneOf:
+            - $ref: '../components/schemas/errors/ValidationError.yml'
+            - $ref: '../components/schemas/errors/NicknameInvalid.yml'
+  '409':
+    description: Никнейм занят (список свободных вариантов в suggestions)
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/NicknameTaken.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

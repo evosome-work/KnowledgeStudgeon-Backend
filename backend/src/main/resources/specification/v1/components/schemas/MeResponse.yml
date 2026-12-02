@@ -1,0 +1,20 @@
+type: object
+description: Профиль и пожизненная статистика текущего игрока (US4)
+required: [id, nickname, totalScore, levelsPassed, createdAt]
+properties:
+  id:
+    type: string
+    format: uuid
+  nickname:
+    type: string
+  totalScore:
+    type: integer
+    format: int64
+    description: Сумма очков за все PASSED уровни
+  levelsPassed:
+    type: integer
+    format: int64
+    description: Количество завершённых уникальных уровней
+  createdAt:
+    type: string
+    format: date-time

@@ -31,7 +31,7 @@ parent: '[[Epic 001]]'
 - postgres: `pg_isready`
 - redis: `redis-cli ping`
 - kafka: `kafka-topics --list`
-- сервисы: `/actuator/health/readiness`
+- сервисы: не требуется
 
 `depends_on: condition: service_healthy`.
 

@@ -1,0 +1,11 @@
+type: object
+description: |
+  Тело POST /api/v1/accounts. Пустой/blank nickname -> 400 VALIDATION_ERROR;
+  нарушение формата [a-zA-Z0-9_]{3,20} -> 400 NICKNAME_INVALID (проверка в NicknameValidator).
+required: [nickname]
+properties:
+  nickname:
+    type: string
+    minLength: 1
+    description: Желаемый никнейм игрока
+    example: player_one

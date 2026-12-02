@@ -1,0 +1,53 @@
+tags:
+  - me
+summary: Профиль текущего игрока
+operationId: getMe
+description: |
+  US4. Игрок идентифицируется только по access-токену (sub). Если игрок токена
+  больше не существует (удалён извне) — 401 INVALID_TOKEN.
+parameters:
+  - $ref: '../components/parameters.yml#/CorrelationId'
+responses:
+  '200':
+    description: Профиль игрока
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/MeResponse.yml'
+        example:
+          id: 6f1a2c34-0b5d-4e6f-8a9b-0c1d2e3f4a5b
+          nickname: player_one
+          totalScore: 1200
+          levelsPassed: 7
+          createdAt: '2026-12-01T10:00:00Z'
+  '401':
+    description: Access-токен недействителен или игрок удалён
+    headers:
+      WWW-Authenticate:
+        description: 'Bearer error="invalid_token"'
+        schema:
+          type: string
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Unauthorized.yml'
+  '403':
+    description: Доступ запрещён
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Forbidden.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

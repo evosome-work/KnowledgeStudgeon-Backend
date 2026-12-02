@@ -1,0 +1,21 @@
+type: object
+description: Строка истории сессий (без roadmap)
+required: [id, status, startedAt, score]
+properties:
+  id:
+    type: string
+    format: uuid
+  status:
+    $ref: './SessionStatus.yml'
+  startedAt:
+    type: string
+    format: date-time
+  finishedAt:
+    type: ["string", "null"]
+    format: date-time
+  abandonedAt:
+    type: ["string", "null"]
+    format: date-time
+  score:
+    type: integer
+    format: int64

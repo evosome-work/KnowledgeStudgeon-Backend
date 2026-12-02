@@ -1,0 +1,20 @@
+title: NoActiveSession
+description: 404 NO_ACTIVE_SESSION — у игрока нет ACTIVE-сессии (GET /me/sessions/current)
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 404
+      code:
+        type: string
+        const: NO_ACTIVE_SESSION
+      title:
+        type: string
+        const: No active session
+examples:
+  - title: No active session
+    status: 404
+    code: NO_ACTIVE_SESSION
+    detail: Player has no ACTIVE game session; start one via POST /api/v1/me/sessions

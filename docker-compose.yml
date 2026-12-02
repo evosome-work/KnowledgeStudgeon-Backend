@@ -1,0 +1,95 @@
+# Инфраструктура + приложение player-session-service (Epic 001).
+# JWT-ключи генерируются приложением при первом старте в ./keys (том app).
+# Ротация вручную: удалить ./keys/*.pem или сгенерировать новые: java backend/tools/Keygen.java keys
+# Redis добавлен как задел под следующий этап — Python leaderboard-service.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-knowledgestudgeon}
+      POSTGRES_USER: ${POSTGRES_USER:-ks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ks}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ks} -d ${POSTGRES_DB:-knowledgestudgeon}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:3.8.0
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      # PLAINTEXT — для приложения на хосте (mvn spring-boot:run), INTERNAL — для контейнера app
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,INTERNAL://0.0.0.0:9094,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  app:
+    build:
+      context: ./backend
+    image: knowledgestudgeon/player-session-service:local
+    ports:
+      - "8081:8081"
+    environment:
+      # внутри сети compose хосты фиксированы; .env задаёт значения для запуска на хосте
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-knowledgestudgeon}
+      POSTGRES_USER: ${POSTGRES_USER:-ks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ks}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9094
+      JWT_PRIVATE_KEY_PATH: keys/jwt-private.pem
+      JWT_PUBLIC_KEY_PATH: keys/jwt-public.pem
+      JWT_KEY_ID: ${JWT_KEY_ID:-ks-main}
+    volumes:
+      # rw: приложение само создаёт пару ключей при первом старте (см. JwtKeyConfig)
+      - ./keys:/app/keys
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  pg-data:
+  redis-data:

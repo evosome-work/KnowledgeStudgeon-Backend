@@ -1,0 +1,23 @@
+RegisterRequest:
+  description: Данные регистрации
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/requests/RegisterRequest.yml'
+
+RefreshTokenRequest:
+  description: Refresh-токен для ротации
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/requests/RefreshTokenRequest.yml'
+
+LogoutRequest:
+  description: Refresh-токен для отзыва
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: './schemas/requests/LogoutRequest.yml'

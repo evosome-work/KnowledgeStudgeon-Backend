@@ -1,0 +1,20 @@
+title: InternalError
+description: 500 INTERNAL — необработанное исключение (GlobalExceptionHandler.handleUnexpected)
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 500
+      code:
+        type: string
+        const: INTERNAL
+      title:
+        type: string
+        const: Internal server error
+examples:
+  - title: Internal server error
+    status: 500
+    code: INTERNAL
+    detail: Unexpected error, contact support if it repeats

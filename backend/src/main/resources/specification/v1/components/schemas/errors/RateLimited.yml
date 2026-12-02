@@ -1,0 +1,23 @@
+title: RateLimited
+description: >
+  429 RATE_LIMITED — чаще одного завершения уровня за completion-rate-interval
+  (30 с на игрока, ADR-007). Заголовок Retry-After сервером не выдаётся,
+  ожидание описано в detail.
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 429
+      code:
+        type: string
+        const: RATE_LIMITED
+      title:
+        type: string
+        const: Too many completions
+examples:
+  - title: Too many completions
+    status: 429
+    code: RATE_LIMITED
+    detail: Level completions are limited to one per 30 seconds per player

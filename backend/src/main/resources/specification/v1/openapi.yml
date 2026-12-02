@@ -1,0 +1,125 @@
+openapi: 3.1.0
+info:
+  title: Knowledge Studgeon — player-session-service API (v1)
+  version: 1.0.0
+  description: |
+    Epic 001. Аккаунты, JWT-аутентификация (RS256), игровые сессии с roadmap-DAG,
+    завершения уровней со скорингом, outbox-события в Kafka.
+
+    Единый формат ошибки: `ApiError {title, status, code, detail, suggestions?}`.
+    Все ответы содержат `X-Correlation-Id`. Ответы с токенами — `Cache-Control: no-store`.
+    Тело запроса ограничено 16 КБ (превышение -> 400 VALIDATION_ERROR).
+servers:
+  - url: http://localhost:8081
+    description: Локальный запуск (docker compose или mvn spring-boot:run)
+tags:
+  - name: accounts
+    description: Регистрация аккаунтов (без аутентификации)
+  - name: auth
+    description: Выпуск/ротация/отзыв токенов (без аутентификации)
+  - name: me
+    description: Профиль текущего игрока
+  - name: sessions
+    description: Игровые сессии, roadmap, завершения уровней
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/accounts:
+    post:
+      $ref: './paths/createAccount.yml'
+  /api/v1/auth/token:
+    post:
+      $ref: './paths/refreshToken.yml'
+  /api/v1/auth/logout:
+    post:
+      $ref: './paths/logout.yml'
+  /api/v1/me:
+    get:
+      $ref: './paths/getMe.yml'
+  /api/v1/me/sessions:
+    post:
+      $ref: './paths/createSession.yml'
+    get:
+      $ref: './paths/listSessions.yml'
+  /api/v1/me/sessions/current:
+    get:
+      $ref: './paths/getCurrentSession.yml'
+  /api/v1/me/sessions/{sessionId}/levels/{nodeId}/completions:
+    post:
+      $ref: './paths/completeLevel.yml'
+components:
+  securitySchemes:
+    bearerAuth:
+      $ref: './components/securitySchemes.yml#/bearerAuth'
+  parameters:
+    CorrelationId:
+      $ref: './components/parameters.yml#/CorrelationId'
+    SessionId:
+      $ref: './components/parameters.yml#/SessionId'
+    NodeId:
+      $ref: './components/parameters.yml#/NodeId'
+  headers:
+    XCorrelationId:
+      $ref: './components/headers.yml#/XCorrelationId'
+    CacheControlNoStore:
+      $ref: './components/headers.yml#/CacheControlNoStore'
+  requestBodies:
+    RegisterRequest:
+      $ref: './components/requestBodies.yml#/RegisterRequest'
+    RefreshTokenRequest:
+      $ref: './components/requestBodies.yml#/RefreshTokenRequest'
+    LogoutRequest:
+      $ref: './components/requestBodies.yml#/LogoutRequest'
+  schemas:
+    ApiError:
+      $ref: './components/schemas/ApiError.yml'
+    PlayerInfo:
+      $ref: './components/schemas/PlayerInfo.yml'
+    TokenPair:
+      $ref: './components/schemas/TokenPair.yml'
+    RegisterResponse:
+      $ref: './components/schemas/RegisterResponse.yml'
+    MeResponse:
+      $ref: './components/schemas/MeResponse.yml'
+    SessionStatus:
+      $ref: './components/schemas/SessionStatus.yml'
+    NodeStateType:
+      $ref: './components/schemas/NodeStateType.yml'
+    SessionResponse:
+      $ref: './components/schemas/SessionResponse.yml'
+    SessionSummary:
+      $ref: './components/schemas/SessionSummary.yml'
+    CompletionResponse:
+      $ref: './components/schemas/CompletionResponse.yml'
+    RegisterRequest:
+      $ref: './components/schemas/requests/RegisterRequest.yml'
+    RefreshTokenRequest:
+      $ref: './components/schemas/requests/RefreshTokenRequest.yml'
+    LogoutRequest:
+      $ref: './components/schemas/requests/LogoutRequest.yml'
+    ValidationError:
+      $ref: './components/schemas/errors/ValidationError.yml'
+    NicknameInvalid:
+      $ref: './components/schemas/errors/NicknameInvalid.yml'
+    NicknameTaken:
+      $ref: './components/schemas/errors/NicknameTaken.yml'
+    Unauthorized:
+      $ref: './components/schemas/errors/Unauthorized.yml'
+    InvalidGrant:
+      $ref: './components/schemas/errors/InvalidGrant.yml'
+    Forbidden:
+      $ref: './components/schemas/errors/Forbidden.yml'
+    NoActiveSession:
+      $ref: './components/schemas/errors/NoActiveSession.yml'
+    NodeNotFound:
+      $ref: './components/schemas/errors/NodeNotFound.yml'
+    SessionNotActive:
+      $ref: './components/schemas/errors/SessionNotActive.yml'
+    NodeLocked:
+      $ref: './components/schemas/errors/NodeLocked.yml'
+    LevelTooFast:
+      $ref: './components/schemas/errors/LevelTooFast.yml'
+    RateLimited:
+      $ref: './components/schemas/errors/RateLimited.yml'
+    InternalError:
+      $ref: './components/schemas/errors/InternalError.yml'

@@ -1,0 +1,28 @@
+CorrelationId:
+  name: X-Correlation-Id
+  in: header
+  required: false
+  description: |
+    Correlation id для трассировки. Если не передан — сервер генерирует UUID сам
+    и возвращает в заголовке ответа (CorrelationIdFilter).
+  schema:
+    type: string
+    format: uuid
+
+SessionId:
+  name: sessionId
+  in: path
+  required: true
+  description: ID игровой сессии (game_session.id)
+  schema:
+    type: string
+    format: uuid
+
+NodeId:
+  name: nodeId
+  in: path
+  required: true
+  description: ID узла roadmap (roadmap_node.id), принадлежащего сессии
+  schema:
+    type: string
+    format: uuid

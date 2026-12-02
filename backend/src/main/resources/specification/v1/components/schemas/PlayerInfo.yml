@@ -1,0 +1,12 @@
+type: object
+description: Публичная часть игрока
+required: [id, nickname]
+properties:
+  id:
+    type: string
+    format: uuid
+  nickname:
+    type: string
+    minLength: 3
+    maxLength: 20
+    pattern: '^[a-zA-Z0-9_]{3,20}$'

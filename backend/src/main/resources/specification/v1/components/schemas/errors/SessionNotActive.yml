@@ -1,0 +1,22 @@
+title: SessionNotActive
+description: >
+  409 SESSION_NOT_ACTIVE — сессия не существует, принадлежит другому игроку
+  или имеет статус COMPLETED/ABANDONED.
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 409
+      code:
+        type: string
+        const: SESSION_NOT_ACTIVE
+      title:
+        type: string
+        const: Session is not active
+examples:
+  - title: Session is not active
+    status: 409
+    code: SESSION_NOT_ACTIVE
+    detail: Session does not exist, belongs to another player or is not ACTIVE
