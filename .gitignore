@@ -1,0 +1,113 @@
+# ============================================================
+# Monorepo: Java + Spring (backend), Godot 4 (client), Obsidian (docs)
+# ============================================================
+
+# ------------------------------------------------------------
+# Java / Spring / Maven / Gradle
+# ------------------------------------------------------------
+# Build output
+target/
+build/
+out/
+bin/
+
+# Compiled class files
+*.class
+
+# Logs
+*.log
+hs_err_pid*
+replay_pid*
+spring.log
+
+# Package files (artifacts)
+*.jar
+*.war
+*.ear
+*.nar
+
+# Maven
+release.properties
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+dependency-reduced-pom.xml
+buildNumber.properties
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# Spring / Spring Boot
+application-local.yml
+application-local.properties
+application-dev-local.yml
+*.env
+.env.local
+# STS / Spring Tool Suite
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# ------------------------------------------------------------
+# Godot 4 (game client)
+# ------------------------------------------------------------
+# Cache / import data (regenerated on project open)
+.godot/
+*.import
+.import/
+export.cfg
+export_credentials.cfg
+
+# Build / export output
+*.pck
+*.exe
+*.x86_64
+*.i386
+*.dmg
+*.apk
+*.aab
+*.ipa
+build/exports/
+
+# Mono / C# (if used)
+.mono/
+data_*/
+mono_crash.*.json
+
+# ------------------------------------------------------------
+# Obsidian (knowledge base in docs/)
+# ------------------------------------------------------------
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
+docs/.obsidian/cache
+docs/.obsidian/graph.json
+docs/.obsidian/*.log
+docs/.obsidian/plugins/*
+docs/.trash/
+docs/.DS_Store
+docs/.copilot
+docs/.opencode
+
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.fleet/
+nbproject/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
