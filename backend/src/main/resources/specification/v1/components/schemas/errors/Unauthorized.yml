@@ -1,0 +1,27 @@
+title: Unauthorized
+description: >
+  401 INVALID_TOKEN — access-токен отсутствует/просрочен/подпись невалидна
+  (BearerProblemRenderer), либо игрок из sub больше не существует (MeFetchService).
+  Ответ содержит WWW-Authenticate: Bearer error="invalid_token".
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 401
+      code:
+        type: string
+        const: INVALID_TOKEN
+      title:
+        type: string
+        const: Invalid or missing token
+examples:
+  - title: Invalid or missing token
+    status: 401
+    code: INVALID_TOKEN
+    detail: 'Provide Authorization: Bearer <access> header'
+  - title: Invalid or missing token
+    status: 401
+    code: INVALID_TOKEN
+    detail: Player of this token no longer exists

@@ -1,0 +1,20 @@
+title: Forbidden
+description: 403 ACCESS_DENIED — валидный токен, но доступ к ресурсу запрещён (BearerProblemRenderer)
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 403
+      code:
+        type: string
+        const: ACCESS_DENIED
+      title:
+        type: string
+        const: Access denied
+examples:
+  - title: Access denied
+    status: 403
+    code: ACCESS_DENIED
+    detail: Token does not grant access to this resource

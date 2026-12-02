@@ -1,0 +1,53 @@
+tags:
+  - sessions
+summary: Текущая ACTIVE-сессия (US8)
+operationId: getCurrentSession
+description: |
+  Возвращает последнюю ACTIVE-сессию игрока вместе с roadmap и состояниями узлов.
+  Если активной сессии нет — 404 NO_ACTIVE_SESSION.
+parameters:
+  - $ref: '../components/parameters.yml#/CorrelationId'
+responses:
+  '200':
+    description: Текущая сессия
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/SessionResponse.yml'
+  '401':
+    description: Access-токен недействителен
+    headers:
+      WWW-Authenticate:
+        description: 'Bearer error="invalid_token"'
+        schema:
+          type: string
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Unauthorized.yml'
+  '403':
+    description: Доступ запрещён
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Forbidden.yml'
+  '404':
+    description: Нет активной сессии
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/NoActiveSession.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

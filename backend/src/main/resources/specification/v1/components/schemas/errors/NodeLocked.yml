@@ -1,0 +1,20 @@
+title: NodeLocked
+description: 409 NODE_LOCKED — не все предшественники узла завершены
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 409
+      code:
+        type: string
+        const: NODE_LOCKED
+      title:
+        type: string
+        const: Node is locked
+examples:
+  - title: Node is locked
+    status: 409
+    code: NODE_LOCKED
+    detail: Complete all predecessor nodes before starting this level

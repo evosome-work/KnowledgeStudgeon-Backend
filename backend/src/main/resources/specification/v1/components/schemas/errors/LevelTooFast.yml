@@ -1,0 +1,22 @@
+title: LevelTooFast
+description: >
+  422 LEVEL_TOO_FAST — узел был AVAILABLE меньше min-duration tier
+  (5s/10s/20s, ks.sessions.min-durations, ADR-007).
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 422
+      code:
+        type: string
+        const: LEVEL_TOO_FAST
+      title:
+        type: string
+        const: Level completed too fast
+examples:
+  - title: Level completed too fast
+    status: 422
+    code: LEVEL_TOO_FAST
+    detail: Node must stay AVAILABLE for at least 10 second(s) before completion

@@ -1,0 +1,6 @@
+type: string
+description: Состояние узла roadmap в сессии (node_state.state)
+enum:
+  - LOCKED
+  - AVAILABLE
+  - PASSED

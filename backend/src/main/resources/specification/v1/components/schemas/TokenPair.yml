@@ -1,0 +1,18 @@
+type: object
+description: Пара токенов (format ответа фиксирован контрактом)
+required: [accessToken, refreshToken, tokenType, expiresIn]
+properties:
+  accessToken:
+    type: string
+    description: JWT RS256, TTL = ks.tokens.access-ttl (30 мин)
+  refreshToken:
+    type: string
+    description: Opaque refresh-токен (rt_...), TTL 60 дней, одноразовый (rotation)
+  tokenType:
+    type: string
+    const: Bearer
+  expiresIn:
+    type: integer
+    format: int64
+    description: TTL access-токена в секундах
+    example: 1800

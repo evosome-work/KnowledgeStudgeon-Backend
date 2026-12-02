@@ -1,0 +1,98 @@
+tags:
+  - sessions
+summary: Завершить уровень (US11)
+operationId: completeLevel
+description: |
+  Завершение уровня со скорингом ADR-006 и защитой ADR-007 (min-duration, rate-limit).
+  Тело запроса не передаётся — вся валидация серверная. Повторный вызов для уже
+  PASSED узла возвращает 200 с points=0 и пустым nextUnlocked (replay).
+  Все временные проверки — по часам PostgreSQL (now()).
+parameters:
+  - $ref: '../components/parameters.yml#/SessionId'
+  - $ref: '../components/parameters.yml#/NodeId'
+  - $ref: '../components/parameters.yml#/CorrelationId'
+responses:
+  '200':
+    description: |
+      Уровень засчитан (первое завершение) или replay (повторное).
+      При первом завершении событие level.completed записано в outbox.
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/CompletionResponse.yml'
+        example:
+          nodeId: 11111111-0000-4000-8000-000000000001
+          state: PASSED
+          points: 200
+          sessionScore: 300
+          totalScore: 1500
+          levelsPassed: 8
+          sessionStatus: ACTIVE
+          nextUnlocked:
+            - 44444444-0000-4000-8000-000000000004
+  '401':
+    description: Access-токен недействителен
+    headers:
+      WWW-Authenticate:
+        description: 'Bearer error="invalid_token"'
+        schema:
+          type: string
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Unauthorized.yml'
+  '403':
+    description: Доступ запрещён
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Forbidden.yml'
+  '404':
+    description: Узел не принадлежит сессии
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/NodeNotFound.yml'
+  '409':
+    description: Сессия не активна либо узел ещё заблокирован
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          oneOf:
+            - $ref: '../components/schemas/errors/SessionNotActive.yml'
+            - $ref: '../components/schemas/errors/NodeLocked.yml'
+  '422':
+    description: Слишком быстрое завершение (min-duration не выдержан)
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/LevelTooFast.yml'
+  '429':
+    description: Превышен rate limit завершений (30 с на игрока)
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/RateLimited.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

@@ -1,0 +1,39 @@
+type: object
+description: |
+  Результат завершения уровня. Все поля всегда присутствуют (JsonInclude.ALWAYS).
+  При повторном вызове на PASSED-узел — replay: points=0, nextUnlocked=[].
+required: [nodeId, state, points, sessionScore, totalScore, levelsPassed, sessionStatus, nextUnlocked]
+properties:
+  nodeId:
+    type: string
+    format: uuid
+  state:
+    type: string
+    const: PASSED
+    description: Узел всегда PASSED после успешного завершения
+  points:
+    type: integer
+    format: int64
+    description: Начисленные очки (base-points по tier, ADR-006); 0 при replay
+    example: 200
+  sessionScore:
+    type: integer
+    format: int64
+    description: Сумма очков в текущей сессии после начисления
+  totalScore:
+    type: integer
+    format: int64
+    description: Пожизненный счёт игрока после начисления
+  levelsPassed:
+    type: integer
+    format: int64
+    description: Завершённые уникальные уровни (по catalog_level_id)
+  sessionStatus:
+    $ref: './SessionStatus.yml'
+    description: ACTIVE, либо COMPLETED если завершён последний узел
+  nextUnlocked:
+    type: array
+    description: Узлы, разблокированные этим завершением (LOCKED -> AVAILABLE)
+    items:
+      type: string
+      format: uuid

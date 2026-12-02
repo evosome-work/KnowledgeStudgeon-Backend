@@ -1,0 +1,33 @@
+tags:
+  - auth
+summary: Выйти (отозвать refresh-токен)
+operationId: logout
+description: |
+  US6. Отзыв только переданного refresh-токена — другие устройства не затрагиваются.
+  Идемпотентен: всегда 204, даже если токен неизвестен или уже отозван.
+security: []
+requestBody:
+  $ref: '../components/requestBodies.yml#/LogoutRequest'
+responses:
+  '204':
+    description: Токен отозван (тело отсутствует)
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+      Cache-Control:
+        $ref: '../components/headers.yml#/CacheControlNoStore'
+  '400':
+    description: Пустое/некорректное тело запроса
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/ValidationError.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

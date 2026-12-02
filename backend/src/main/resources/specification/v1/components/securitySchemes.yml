@@ -1,0 +1,8 @@
+bearerAuth:
+  type: http
+  scheme: bearer
+  bearerFormat: JWT
+  description: |
+    Access-токен RS256 (kid из ks.jwt.key-id), iss=ks-auth, aud=ks-api, TTL 30 мин.
+    Проверяется как JWT resource server (SecurityConfig). PUBLIC endpoints:
+    POST /api/v1/accounts, /api/v1/auth/token, /api/v1/auth/logout.

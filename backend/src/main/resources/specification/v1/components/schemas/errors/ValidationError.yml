@@ -1,0 +1,29 @@
+title: ValidationError
+description: >
+  400 VALIDATION_ERROR — нарушены @Valid, malformed JSON, нечитаемый параметр
+  или тело запроса больше 16 КБ (MaxBodySizeFilter).
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 400
+      code:
+        type: string
+        const: VALIDATION_ERROR
+      title:
+        type: string
+        enum:
+          - Request validation failed
+          - Malformed request
+          - Request body too large
+examples:
+  - title: Request validation failed
+    status: 400
+    code: VALIDATION_ERROR
+    detail: 'nickname must not be blank'
+  - title: Request body too large
+    status: 400
+    code: VALIDATION_ERROR
+    detail: Body must not exceed 16384 bytes

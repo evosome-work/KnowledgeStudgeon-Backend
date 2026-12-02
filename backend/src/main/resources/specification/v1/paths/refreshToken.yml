@@ -1,0 +1,51 @@
+tags:
+  - auth
+summary: Обновить пару токенов (rotation)
+operationId: refreshToken
+description: |
+  Обмен refresh-токена на новую пару. Старый refresh отзывается, новый получает тот же
+  familyId. Неактивный/неизвестный/просроченный refresh -> 401 INVALID_GRANT.
+security: []
+requestBody:
+  $ref: '../components/requestBodies.yml#/RefreshTokenRequest'
+responses:
+  '200':
+    description: Новая пара токенов
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+      Cache-Control:
+        $ref: '../components/headers.yml#/CacheControlNoStore'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/TokenPair.yml'
+        example:
+          accessToken: eyJhbGciOiJSUzI1NiIsImtpZCI6...
+          refreshToken: rt_9zY8xW7vU6tS5rQ4pO3nM2lK1jI0hG9fE8dC7bA6zY5
+          tokenType: Bearer
+          expiresIn: 1800
+  '400':
+    description: Пустое/некорректное тело запроса
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/ValidationError.yml'
+  '401':
+    description: Refresh-токен недействителен
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InvalidGrant.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

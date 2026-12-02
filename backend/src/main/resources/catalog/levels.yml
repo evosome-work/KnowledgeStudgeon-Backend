@@ -1,0 +1,39 @@
+# Версионированный каталог уровней (ADR-013). Seed загружается при старте сервиса.
+version: "1"
+levels:
+  - id: core.arithmetic.basics
+    typeId: quiz
+    tier: 1
+    title: "Арифметика: основы"
+  - id: core.spelling.words
+    typeId: quiz
+    tier: 1
+    title: "Орфография: слова"
+  - id: core.logic.patterns
+    typeId: puzzle
+    tier: 1
+    title: "Логика: закономерности"
+  - id: core.geometry.shapes
+    typeId: puzzle
+    tier: 2
+    title: "Геометрия: фигуры"
+  - id: core.reading.comprehension
+    typeId: quiz
+    tier: 2
+    title: "Чтение: понимание"
+  - id: core.fractions.equal
+    typeId: quiz
+    tier: 2
+    title: "Дроби: равенство"
+  - id: core.motion.problems
+    typeId: puzzle
+    tier: 3
+    title: "Задачи на движение"
+  - id: core.mixtures.problems
+    typeId: puzzle
+    tier: 3
+    title: "Задачи на смеси"
+  - id: core.final.boss
+    typeId: quiz
+    tier: 3
+    title: "Финальный босс"

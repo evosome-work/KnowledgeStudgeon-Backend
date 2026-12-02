@@ -111,3 +111,7 @@ Thumbs.db
 desktop.ini
 *.swp
 *~
+
+# JWT keys (generated via backend/tools/Keygen.java)
+keys/
+*.pem

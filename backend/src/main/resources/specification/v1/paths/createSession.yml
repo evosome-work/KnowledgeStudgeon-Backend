@@ -1,0 +1,45 @@
+tags:
+  - sessions
+summary: Создать игровую сессию (US7)
+operationId: createSession
+description: |
+  Создаёт сессию со snapshot roadmap из активного каталога: tier1 — AVAILABLE,
+  остальные — LOCKED. Предыдущая ACTIVE-сессия игрока помечается ABANDONED.
+  Тело запроса не передаётся.
+parameters:
+  - $ref: '../components/parameters.yml#/CorrelationId'
+responses:
+  '201':
+    description: Сессия создана
+    headers:
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/SessionResponse.yml'
+  '401':
+    description: Access-токен недействителен
+    headers:
+      WWW-Authenticate:
+        description: 'Bearer error="invalid_token"'
+        schema:
+          type: string
+      X-Correlation-Id:
+        $ref: '../components/headers.yml#/XCorrelationId'
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Unauthorized.yml'
+  '403':
+    description: Доступ запрещён
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/Forbidden.yml'
+  '500':
+    description: Внутренняя ошибка сервера
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/errors/InternalError.yml'

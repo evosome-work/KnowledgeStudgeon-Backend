@@ -1,0 +1,6 @@
+type: string
+description: Статус игровой сессии (GameSession.status)
+enum:
+  - ACTIVE
+  - COMPLETED
+  - ABANDONED

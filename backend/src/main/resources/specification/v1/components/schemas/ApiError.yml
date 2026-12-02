@@ -1,0 +1,41 @@
+type: object
+description: |
+  Единая форма ошибки (GlobalExceptionHandler / ApiException / BearerProblemRenderer).
+  Поля со значением null не сериализуются (JsonInclude.NON_NULL).
+required: [title, status, code, detail]
+properties:
+  title:
+    type: string
+    description: Человекочитаемое короткое имя ошибки
+    example: Request validation failed
+  status:
+    type: integer
+    description: HTTP-статус (дублируется в теле)
+    example: 400
+  code:
+    type: string
+    description: Машинночитаемый код (ApiErrorCode)
+    enum:
+      - VALIDATION_ERROR
+      - NICKNAME_INVALID
+      - NICKNAME_TAKEN
+      - INVALID_TOKEN
+      - INVALID_GRANT
+      - ACCESS_DENIED
+      - NO_ACTIVE_SESSION
+      - NODE_NOT_FOUND
+      - SESSION_NOT_ACTIVE
+      - NODE_LOCKED
+      - LEVEL_TOO_FAST
+      - RATE_LIMITED
+      - INTERNAL
+  detail:
+    type: string
+    description: Подробное описание проблемы
+    example: nickname must not be blank
+  suggestions:
+    type: array
+    description: Варианты действий (например, свободные никнеймы при 409 NICKNAME_TAKEN)
+    items:
+      type: string
+    example: [player_one_7f3a, player_one_9c21, player_one_44de]

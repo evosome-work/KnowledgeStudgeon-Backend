@@ -1,0 +1,30 @@
+title: NicknameTaken
+description: >
+  409 NICKNAME_TAKEN — никнейм занят (уникальность без учёта регистра).
+  В suggestions — до 3 свободных вариантов (NicknameSuggester).
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 409
+      code:
+        type: string
+        const: NICKNAME_TAKEN
+      title:
+        type: string
+        const: Nickname is already taken
+      suggestions:
+        type: array
+        items:
+          type: string
+examples:
+  - title: Nickname is already taken
+    status: 409
+    code: NICKNAME_TAKEN
+    detail: Nickname 'player' is already in use
+    suggestions:
+      - player_7f3a
+      - player_9c21
+      - player_44de

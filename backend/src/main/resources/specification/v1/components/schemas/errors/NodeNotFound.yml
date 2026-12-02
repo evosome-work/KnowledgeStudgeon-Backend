@@ -1,0 +1,20 @@
+title: NodeNotFound
+description: 404 NODE_NOT_FOUND — узел не принадлежит этой сессии (CompleteLevelService)
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 404
+      code:
+        type: string
+        const: NODE_NOT_FOUND
+      title:
+        type: string
+        const: Node not found
+examples:
+  - title: Node not found
+    status: 404
+    code: NODE_NOT_FOUND
+    detail: Node does not belong to this session

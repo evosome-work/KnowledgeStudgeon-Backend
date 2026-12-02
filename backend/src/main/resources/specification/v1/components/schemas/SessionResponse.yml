@@ -1,0 +1,73 @@
+type: object
+description: |
+  Сессия + snapshot roadmap. Одна форма для POST /me/sessions (201)
+  и GET /me/sessions/current (200). Null-поля не сериализуются.
+required: [id, status, startedAt, score, roadmap, nodeStates]
+properties:
+  id:
+    type: string
+    format: uuid
+  status:
+    $ref: './SessionStatus.yml'
+  startedAt:
+    type: string
+    format: date-time
+  finishedAt:
+    type: ["string", "null"]
+    format: date-time
+    description: Только для COMPLETED
+  abandonedAt:
+    type: ["string", "null"]
+    format: date-time
+    description: Только для ABANDONED
+  score:
+    type: integer
+    format: int64
+    description: Очки в рамках текущей сессии
+  roadmap:
+    type: object
+    description: Snapshot DAG уровней на момент создания сессии
+    required: [catalogVersion, nodes]
+    properties:
+      catalogVersion:
+        type: string
+        description: Версия каталога уровней (level_catalog.version)
+        example: '1'
+      nodes:
+        type: array
+        items:
+          type: object
+          required: [id, tier, catalogLevelId, next]
+          properties:
+            id:
+              type: string
+              format: uuid
+            tier:
+              type: integer
+              minimum: 1
+              description: 1 = стартовые узлы (AVAILABLE), 2+ = LOCKED до разблокировки
+            catalogLevelId:
+              type: string
+              example: core.arithmetic.basics
+            next:
+              type: array
+              description: ID узлов-преемников
+              items:
+                type: string
+                format: uuid
+  nodeStates:
+    type: object
+    description: roadmap_node.id -> состояние узла в этой сессии
+    additionalProperties:
+      type: object
+      required: [state]
+      properties:
+        state:
+          $ref: './NodeStateType.yml'
+        availableAt:
+          type: ["string", "null"]
+          format: date-time
+          description: Момент разблокировки (для min-duration проверки ADR-007)
+        completedAt:
+          type: ["string", "null"]
+          format: date-time

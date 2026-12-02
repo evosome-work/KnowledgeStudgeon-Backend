@@ -1,0 +1,20 @@
+title: InvalidGrant
+description: 401 INVALID_GRANT — refresh-токен неизвестен, отозван или просрочен (TokenRotationService)
+allOf:
+  - $ref: '../ApiError.yml'
+  - type: object
+    properties:
+      status:
+        type: integer
+        const: 401
+      code:
+        type: string
+        const: INVALID_GRANT
+      title:
+        type: string
+        const: Refresh token is not valid
+examples:
+  - title: Refresh token is not valid
+    status: 401
+    code: INVALID_GRANT
+    detail: Refresh token is unknown, revoked or expired

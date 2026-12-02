@@ -22,7 +22,6 @@ type: note
 - [[Events & Kafka]]
 - [[Data Storage]]
 - [[Non-functional]]
-- [[Test Plan & DoD]]
 - [[Docker Compose]]
 - [[Demo Script]]
 - [[ADR]]

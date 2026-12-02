@@ -1,0 +1,11 @@
+XCorrelationId:
+  description: Тот же correlation id, что и в запросе (или сгенерированный сервером)
+  schema:
+    type: string
+    format: uuid
+
+CacheControlNoStore:
+  description: Ответы с токенами не кэшируются (NoStoreHeaders)
+  schema:
+    type: string
+    example: no-store
